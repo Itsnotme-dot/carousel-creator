@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Carousel Creator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600;700;800&family=Raleway:wght@300;400;500;600;700;800&family=Jost:wght@300;400;500;600;700&family=Nunito:wght@300;400;600;700&family=Open+Sans:wght@300;400;600;700&family=Roboto:wght@300;400;500;700&family=Oswald:wght@300;400;500;600;700&family=Unbounded:wght@300;400;600;700;800&family=Russo+One&family=Pacifico&family=Marck+Script&family=Comfortaa:wght@300;400;700&family=Fira+Sans:ital,wght@0,300;0,400;0,700;1,400&family=Exo+2:ital,wght@0,300;0,400;0,700;1,400&family=Golos+Text:wght@400;500;700;900&family=Geologica:wght@300;400;700;900&family=Podkova:wght@400;700&family=Yeseva+One&family=Neucha&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ebony-dark: #4E5340;
+    --ebony: #697268;
+    --steel: #95A3A4;
+    --sky: #B7D1DA;
+    --linen: #E2E8DD;
+    --bg: #eef0eb;
+    --surface: #E2E8DD;
+    --surface2: #d8e0d8;
+    --border: #c4cec4;
+    --text: #2e3028;
+    --text-muted: #697268;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+  header {
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    background: var(--surface);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: 0.02em;
+  }
+  header span {
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+  .input-section {
+    background: var(--surface);
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .field-label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  textarea {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-family: 'Jost', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    padding: 14px 16px;
+    resize: none;
+    min-height: 130px;
+    outline: none;
+    -webkit-appearance: none;
+  }
+  textarea:focus { border-color: var(--steel); }
+  .stats { font-size: 12px; color: var(--text-muted); margin-top: -8px; }
+  .advanced-toggle {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+    padding: 14px 16px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    min-height: 48px;
+  }
+  .toggle-arrow { color: var(--text-muted); transition: transform 0.25s; font-size: 10px; flex-shrink:0; }
+  .toggle-arrow.open { transform: rotate(90deg); }
+  .advanced-label { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); flex:1; }
+  .advanced-body { display: none; flex-direction: column; gap: 14px; padding: 4px 0 0; }
+  .advanced-body.open { display: flex; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .form-row.three { grid-template-columns: 1fr 1fr 1fr; }
+  .field { display: flex; flex-direction: column; }
+  select, input[type="number"], input[type="text"] {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'Jost', sans-serif;
+    font-size: 15px;
+    padding: 12px 14px;
+    outline: none;
+    width: 100%;
+    -webkit-appearance: none;
+    min-height: 48px;
+  }
+  select:focus, input:focus { border-color: var(--steel); }
+  select {
+    cursor: pointer;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2395A3A4' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    padding-right: 36px;
+  }
+  .checkbox-row { display: flex; align-items: center; gap: 12px; padding: 6px 0; min-height: 44px; }
+  .checkbox-row input[type="checkbox"] { width: 20px; height: 20px; min-height: 20px; flex-shrink:0; accent-color: var(--ebony-dark); }
+  .checkbox-row span { font-size: 14px; color: var(--text-muted); }
+  input[type="color"] {
+    width: 48px; height: 48px; border: 1px solid var(--border);
+    border-radius: 8px; background: none; cursor: pointer; padding: 3px;
+    flex-shrink: 0; -webkit-appearance: none;
+  }
+  .color-row { display: flex; align-items: center; gap: 10px; }
+  .color-row input[type="text"] { flex: 1; }
+  .style-btns { display: flex; gap: 8px; }
+  .style-btn {
+    background: var(--surface2); border: 1px solid var(--border); border-radius: 8px;
+    color: var(--text-muted); font-family: 'Jost', sans-serif; font-size: 15px;
+    width: 52px; height: 48px; cursor: pointer; transition: all 0.15s;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .style-btn.active { background: var(--ebony-dark); border-color: var(--ebony-dark); color: var(--linen); }
+  .btn-primary {
+    background: var(--ebony-dark); color: var(--linen); border: none;
+    border-radius: 10px; font-family: 'Jost', sans-serif; font-size: 15px;
+    font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 16px 20px; cursor: pointer; width: 100%; min-height: 52px;
+    -webkit-appearance: none;
+  }
+  .btn-primary:active { background: #3a3f2e; }
+  .btn-secondary {
+    background: transparent; color: var(--text-muted); border: 1px solid var(--border);
+    border-radius: 10px; font-family: 'Jost', sans-serif; font-size: 15px;
+    letter-spacing: 0.08em; text-transform: uppercase; padding: 16px 20px;
+    cursor: pointer; width: 100%; min-height: 52px; -webkit-appearance: none;
+  }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .hint { font-size: 12px; color: var(--text-muted); text-align: center; line-height: 1.6; }
+  .output-section { padding: 20px; background: var(--bg); min-height: 200px; }
+  .output-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 48px 20px; gap: 10px; text-align: center; }
+  .output-empty .icon { font-size: 28px; color: var(--text-muted); margin-bottom: 4px; }
+  .output-empty p { font-size: 14px; color: var(--text-muted); }
+  .slides-grid { display: flex; flex-direction: column; gap: 24px; }
+  .slide-wrap { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; width: 100%; }
+  .slide-num { font-size: 11px; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; }
+  .slide-canvas-wrap { width: 100%; border-radius: 6px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+  .slide-canvas-wrap canvas { display: block; width: 100% !important; height: auto !important; }
+  .slide-actions { display: flex; gap: 8px; width: 100%; }
+  .slide-btn {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    color: var(--text-muted); font-family: 'Jost', sans-serif; font-size: 13px;
+    letter-spacing: 0.04em; text-transform: uppercase; padding: 12px 8px;
+    cursor: pointer; flex: 1; min-height: 44px; -webkit-appearance: none;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .slide-btn:active { background: var(--surface2); }
+  .generating-msg { text-align: center; padding: 32px; font-size: 14px; color: var(--text-muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Carousel Creator</h1>
+  <span>1080×1350</span>
+</header>
+
+<div class="input-section">
+
+  <div>
+    <label class="field-label">Текст карусели</label>
+    <textarea id="mainText" placeholder="Каждый абзац — отдельный слайд.
+
+Первый слайд.
+
+Второй слайд.
+
+Третий слайд." oninput="updateStats()"></textarea>
+    <div class="stats" id="stats">Абзацев: 0 · Слайдов: 0</div>
+  </div>
+
+  <div>
+    <div class="advanced-toggle" onclick="toggleAdvanced()">
+      <span class="toggle-arrow" id="arrow">▶</span>
+      <span class="advanced-label">Дополнительные настройки</span>
+    </div>
+    <div class="advanced-body" id="advancedBody">
+      <div style="height:4px"></div>
+
+      <div class="form-row">
+        <div class="field">
+          <label class="field-label">Шрифт</label>
+          <select id="fontTitle">
+            <option value="Cormorant Garamond">Cormorant Garamond</option>
+            <option value="Playfair Display">Playfair Display</option>
+            <option value="Lora">Lora</option>
+            <option value="PT Serif">PT Serif</option>
+            <option value="Yeseva One">Yeseva One</option>
+            <option value="Podkova">Podkova</option>
+            <option value="Montserrat" selected>Montserrat</option>
+            <option value="Raleway">Raleway</option>
+            <option value="Jost">Jost</option>
+            <option value="Nunito">Nunito</option>
+            <option value="Open Sans">Open Sans</option>
+            <option value="Roboto">Roboto</option>
+            <option value="Fira Sans">Fira Sans</option>
+            <option value="Exo 2">Exo 2</option>
+            <option value="Golos Text">Golos Text</option>
+            <option value="Geologica">Geologica</option>
+            <option value="Comfortaa">Comfortaa</option>
+            <option value="Oswald">Oswald</option>
+            <option value="Unbounded">Unbounded</option>
+            <option value="Russo One">Russo One</option>
+            <option value="Pacifico">Pacifico</option>
+            <option value="Marck Script">Marck Script</option>
+            <option value="Neucha">Neucha</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field-label">Выравнивание</label>
+          <select id="textAlign">
+            <option value="left">По левому</option>
+            <option value="center">По центру</option>
+            <option value="right">По правому</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">Стиль текста</label>
+        <div class="style-btns">
+          <button type="button" class="style-btn" id="btnBold" onclick="toggleStyle('bold')"><b>Ж</b></button>
+          <button type="button" class="style-btn" id="btnItalic" onclick="toggleStyle('italic')"><i>К</i></button>
+          <button type="button" class="style-btn" id="btnUpper" onclick="toggleStyle('upper')">АА</button>
+        </div>
+      </div>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="showArrow">
+        <span>Стрелка «свайп» (кроме последнего)</span>
+      </div>
+
+      <div class="form-row three">
+        <div class="field">
+          <label class="field-label">Шрифт (px)</label>
+          <input type="number" id="fontSize" value="45" min="16" max="120">
+        </div>
+        <div class="field">
+          <label class="field-label">Межстроч.</label>
+          <input type="number" id="lineHeight" value="1.25" min="1" max="3" step="0.05">
+        </div>
+        <div class="field">
+          <label class="field-label">Отступ (px)</label>
+          <input type="number" id="textPad" value="64" min="0" max="200">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label class="field-label">Цвет текста</label>
+          <div class="color-row">
+            <input type="color" id="textColorPicker" value="#ffffff" oninput="document.getElementById('textColorHex').value=this.value">
+            <input type="text" id="textColorHex" value="#ffffff" oninput="document.getElementById('textColorPicker').value=this.value">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Тень (0–1)</label>
+          <div style="display:flex;gap:8px;">
+            <input type="number" id="shadow" value="0.7" min="0" max="1" step="0.05" style="flex:1">
+            <select id="shadowColorSelect" style="flex:1">
+              <option value="0,0,0">Чёрная</option>
+              <option value="255,255,255">Белая</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label class="field-label">Цвет фона</label>
+          <div class="color-row">
+            <input type="color" id="bgColorPicker" value="#1a1c1a" oninput="document.getElementById('bgColorHex').value=this.value">
+            <input type="text" id="bgColorHex" value="#1a1c1a" oninput="document.getElementById('bgColorPicker').value=this.value">
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label">Скругление (px)</label>
+          <input type="number" id="cornerR" value="0" min="0" max="100">
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn-primary" onclick="generateSlides()">Обновить слайды</button>
+    <button class="btn-secondary" onclick="clearAll()">Очистить</button>
+  </div>
+
+  <p class="hint">На телефоне: зажми слайд → Сохранить фото</p>
+
+</div>
+
+<div class="output-section">
+  <div class="output-empty" id="emptyState">
+    <div class="icon">✦</div>
+    <p>Вставь текст выше и нажми «Обновить слайды»</p>
+    <p style="opacity:0.5;font-size:11px;margin-top:4px">1080×1350 · 4:5 · Instagram</p>
+  </div>
+  <div class="slides-grid" id="slidesGrid" style="display:none"></div>
+</div>
+
+<script>
+// Global error catcher — shows errors visibly on mobile
+window.onerror = function(msg, src, line, col, err) {
+  const el = document.getElementById('slidesGrid') || document.body;
+  el.style.display = 'block';
+  el.innerHTML = `<div style="margin:20px;background:#fdecea;border-radius:8px;padding:16px;font-family:monospace;font-size:12px;color:#c0392b;line-height:1.6">
+    <b>JS Error:</b><br>${msg}<br><small>line ${line}:${col}</small></div>`;
+  const empty = document.getElementById('emptyState');
+  if (empty) empty.style.display = 'none';
+  return false;
+};
+
+const fontStyles = { bold: false, italic: false, upper: false };
+function toggleStyle(key) {
+  fontStyles[key] = !fontStyles[key];
+  document.getElementById('btn' + key.charAt(0).toUpperCase() + key.slice(1)).classList.toggle('active', fontStyles[key]);
+}
+
+function updateStats() {
+  const text = document.getElementById('mainText').value.trim();
+  const paras = text ? text.split(/\n\s*\n/).filter(p => p.trim()) : [];
+  document.getElementById('stats').textContent = `Абзацев: ${paras.length} · Слайдов: ${paras.length}`;
+}
+
+function toggleAdvanced() {
+  document.getElementById('advancedBody').classList.toggle('open');
+  document.getElementById('arrow').classList.toggle('open');
+}
+
+function clearAll() {
+  document.getElementById('mainText').value = '';
+  updateStats();
+  document.getElementById('emptyState').style.display = '';
+  document.getElementById('slidesGrid').style.display = 'none';
+  document.getElementById('slidesGrid').innerHTML = '';
+}
+
+// Font loading — use document.fonts.load() which works on mobile Safari
+const loadedFonts = new Set();
+async function ensureFont(name, bold, italic) {
+  const weight = bold ? '700' : '400';
+  const style  = italic ? 'italic' : 'normal';
+  const key = `${style}-${weight}-${name}`;
+  if (loadedFonts.has(key)) return;
+  try {
+    await document.fonts.load(`${style} ${weight} 40px "${name}"`);
+  } catch(e) {
+    try { await document.fonts.load(`40px "${name}"`); } catch(e2) {}
+  }
+  loadedFonts.add(key);
+}
+
+const W = 1080, H = 1350;
+
+async function drawSlide(canvas, text, opts, slideIndex, total) {
+  const ctx = canvas.getContext('2d');
+  canvas.width = W;
+  canvas.height = H;
+
+  ctx.fillStyle = opts.bgColor || '#1a1c1a';
+  ctx.fillRect(0, 0, W, H);
+
+  if (opts.bgImage) {
+    const img = opts.bgImage;
+    const scale = Math.max(W / img.width, H / img.height);
+    const sw = img.width * scale, sh = img.height * scale;
+    ctx.drawImage(img, (W-sw)/2 + (opts.imgOffsetX||0), (H-sh)/2 + (opts.imgOffsetY||0), sw, sh);
+  }
+
+  await ensureFont(opts.font, opts.fontBold, opts.fontItalic);
+
+  const size = opts.fontSize;
+  const pad  = opts.textPad;
+  const lh   = opts.lineHeight;
+  const fontStr = `${opts.fontItalic?'italic ':''}${opts.fontBold?'bold ':''}${size}px "${opts.font}"`;
+
+  ctx.font = fontStr;
+  ctx.textBaseline = 'top';
+
+  const rawText = opts.fontUpper ? text.toUpperCase() : text;
+  const lines = wrapText(ctx, rawText, W - pad*2);
+  const totalH = lines.length * size * lh;
+  const textY  = H * 0.58 - totalH / 2;
+
+  ctx.textAlign = opts.textAlign;
+  const tx = opts.textAlign === 'center' ? W/2 : opts.textAlign === 'right' ? W-pad : pad;
+
+  const sha = opts.shadow;
+  if (sha > 0) {
+    ctx.save();
+    ctx.shadowColor = `rgba(${opts.shadowColor||'0,0,0'},${sha})`;
+    ctx.shadowBlur = 50;
+    ctx.fillStyle = opts.textColor;
+    for (let p=0; p<4; p++) lines.forEach((l,i) => ctx.fillText(l, tx, textY + i*size*lh));
+    ctx.restore();
+  }
+
+  ctx.shadowBlur = 0;
+  ctx.font = fontStr;
+  ctx.fillStyle = opts.textColor;
+  ctx.textAlign = opts.textAlign;
+  lines.forEach((l,i) => ctx.fillText(l, tx, textY + i*size*lh));
+
+  if (opts.showArrow && slideIndex < total-1) {
+    ctx.fillStyle = 'rgba(255,255,255,0.5)';
+    ctx.font = '36px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('→', W-64, H-64);
+  }
+}
+
+function wrapText(ctx, text, maxW) {
+  const words = text.split(' ');
+  const lines = [];
+  let cur = '';
+  for (const w of words) {
+    const test = cur ? cur+' '+w : w;
+    if (ctx.measureText(test).width > maxW && cur) { lines.push(cur); cur = w; }
+    else cur = test;
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+const slideData = {};
+
+function getOpts() {
+  return {
+    font:       document.getElementById('fontTitle').value,
+    textAlign:  document.getElementById('textAlign').value,
+    showArrow:  document.getElementById('showArrow').checked,
+    fontSize:   parseInt(document.getElementById('fontSize').value)   || 45,
+    lineHeight: parseFloat(document.getElementById('lineHeight').value) || 1.25,
+    textPad:    parseInt(document.getElementById('textPad').value)    || 64,
+    cornerR:    parseInt(document.getElementById('cornerR').value)    || 0,
+    textColor:  document.getElementById('textColorHex').value        || '#ffffff',
+    shadow:     parseFloat(document.getElementById('shadow').value)   || 0.7,
+    shadowColor:document.getElementById('shadowColorSelect').value,
+    bgColor:    document.getElementById('bgColorHex').value          || '#1a1c1a',
+    fontBold:   fontStyles.bold,
+    fontItalic: fontStyles.italic,
+    fontUpper:  fontStyles.upper,
+  };
+}
+
+async function redrawSlide(idx, canvas, text, opts, total) {
+  const d = slideData[idx] || {};
+  await drawSlide(canvas, text, { ...opts, bgImage: d.rawImg||null, imgOffsetX: d.imgOffsetX||0, imgOffsetY: d.imgOffsetY||0 }, idx, total);
+}
+
+function showError(msg) {
+  const grid = document.getElementById('slidesGrid');
+  grid.innerHTML = `<div class="generating-msg" style="color:#c0392b;background:#fdecea;border-radius:8px;padding:16px;font-size:13px;line-height:1.5">⚠️ ${msg}</div>`;
+  grid.style.display = 'block';
+  document.getElementById('emptyState').style.display = 'none';
+}
+
+async function generateSlides() {
+  try {
+    const text = document.getElementById('mainText').value.trim();
+    if (!text) { showError('Текст пустой — вставь хотя бы один абзац.'); return; }
+    const paras = text.split(/\n\s*\n/).filter(p => p.trim());
+    if (!paras.length) { showError('Не нашла абзацев. Разделяй слайды пустой строкой.'); return; }
+
+    const opts = getOpts();
+
+    const grid = document.getElementById('slidesGrid');
+    grid.innerHTML = '<div class="generating-msg">Генерирую слайды…</div>';
+    grid.style.display = 'block';
+    document.getElementById('emptyState').style.display = 'none';
+
+    // Wait for fonts — with 3s timeout so it doesn't hang on mobile
+    await Promise.race([
+      document.fonts.ready,
+      new Promise(r => setTimeout(r, 3000))
+    ]);
+    await new Promise(r => setTimeout(r, 60));
+
+  grid.innerHTML = '';
+  grid.style.display = 'flex';
+
+  for (let i = 0; i < paras.length; i++) {
+    const wrap = document.createElement('div');
+    wrap.className = 'slide-wrap';
+
+    const num = document.createElement('div');
+    num.className = 'slide-num';
+    num.textContent = `Слайд ${i+1} / ${paras.length}`;
+
+    const cWrap = document.createElement('div');
+    cWrap.className = 'slide-canvas-wrap';
+
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    canvas.style.aspectRatio = `${W}/${H}`;
+
+    await redrawSlide(i, canvas, paras[i], opts, paras.length);
+    cWrap.appendChild(canvas);
+
+    const actions = document.createElement('div');
+    actions.className = 'slide-actions';
+
+    const replBtn = document.createElement('button');
+    replBtn.className = 'slide-btn';
+    replBtn.textContent = '📷 Фото';
+    replBtn.onclick = () => pickImage(i, canvas, paras[i], opts, paras.length, cropBtn);
+
+    const cropBtn = document.createElement('button');
+    cropBtn.className = 'slide-btn';
+    cropBtn.textContent = '✂ Кадр';
+    cropBtn.style.display = slideData[i]?.rawImg ? 'flex' : 'none';
+    cropBtn.onclick = () => openCropper(i, canvas, paras[i], opts, paras.length);
+
+    const saveBtn = document.createElement('button');
+    saveBtn.className = 'slide-btn';
+    saveBtn.textContent = '↓ Сохранить';
+    saveBtn.onclick = () => downloadSlide(canvas, i+1);
+
+    actions.appendChild(replBtn);
+    actions.appendChild(cropBtn);
+    actions.appendChild(saveBtn);
+
+    wrap.appendChild(num);
+    wrap.appendChild(cWrap);
+    wrap.appendChild(actions);
+    grid.appendChild(wrap);
+  }
+  } catch(err) {
+    showError('Ошибка: ' + err.message + '<br><small>' + (err.stack||'').split('\n')[0] + '</small>');
+  }
+}
+
+function pickImage(slideIdx, canvas, text, opts, total, cropBtn) {
+  const input = document.createElement('input');
+  input.type = 'file'; input.accept = 'image/*';
+  input.style.cssText = 'position:fixed;top:-1000px;left:-1000px;opacity:0;';
+  document.body.appendChild(input);
+  input.onchange = (e) => {
+    document.body.removeChild(input);
+    const file = e.target.files[0];
+    if (!file) return;
+    // Use FileReader for iOS Safari compatibility
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      const img = new Image();
+      img.onload = async () => {
+        slideData[slideIdx] = { rawImg: img, imgOffsetX: 0, imgOffsetY: 0 };
+        await redrawSlide(slideIdx, canvas, text, opts, total);
+        if (cropBtn) cropBtn.style.display = 'flex';
+      };
+      img.onerror = () => showError('Файл повреждён или формат не поддерживается.');
+      img.src = ev.target.result;
+    };
+    reader.onerror = () => showError('Ошибка чтения файла: ' + reader.error);
+    reader.readAsDataURL(file);
+  };
+  input.click();
+}
+
+function openCropper(slideIdx, canvas, text, opts, total) {
+  const d = slideData[slideIdx];
+  if (!d?.rawImg) return;
+  const img = d.rawImg;
+
+  const overlay = document.createElement('div');
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.9);z-index:1000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;';
+
+  const lbl = document.createElement('div');
+  lbl.style.cssText = 'color:#E2E8DD;font-family:Jost,sans-serif;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;opacity:0.7;';
+  lbl.textContent = 'Двигай фото пальцем';
+
+  const PW = Math.min(window.innerWidth - 40, 400);
+  const PH = Math.round(PW * H / W);
+
+  const cont = document.createElement('div');
+  cont.style.cssText = `position:relative;width:${PW}px;height:${PH}px;overflow:hidden;border:2px solid rgba(183,209,218,0.5);border-radius:6px;touch-action:none;background:#111;cursor:grab;`;
+
+  const sc = Math.max(PW / img.width, PH / img.height);
+  const dW = img.width * sc, dH = img.height * sc;
+
+  const imgEl = document.createElement('img');
+  imgEl.src = img.src; imgEl.draggable = false;
+  imgEl.style.cssText = `position:absolute;width:${dW}px;height:${dH}px;user-select:none;pointer-events:none;`;
+
+  const ratio = PW / W;
+  let ox = (d.imgOffsetX||0)*ratio, oy = (d.imgOffsetY||0)*ratio;
+
+  function clamp(x,y) {
+    const mx=(dW-PW)/2, my=(dH-PH)/2;
+    return [Math.max(-mx,Math.min(mx,x)), Math.max(-my,Math.min(my,y))];
+  }
+  function place(x,y) {
+    [ox,oy]=clamp(x,y);
+    imgEl.style.left=((PW-dW)/2+ox)+'px';
+    imgEl.style.top=((PH-dH)/2+oy)+'px';
+  }
+  place(ox,oy);
+
+  let drag=false,sx,sy,sox,soy;
+  cont.addEventListener('mousedown',e=>{drag=true;sx=e.clientX;sy=e.clientY;sox=ox;soy=oy;e.preventDefault();});
+  window.addEventListener('mousemove',e=>{if(drag)place(sox+(e.clientX-sx),soy+(e.clientY-sy));});
+  window.addEventListener('mouseup',()=>{drag=false;});
+  cont.addEventListener('touchstart',e=>{const t=e.touches[0];drag=true;sx=t.clientX;sy=t.clientY;sox=ox;soy=oy;e.preventDefault();},{passive:false});
+  cont.addEventListener('touchmove',e=>{if(!drag)return;const t=e.touches[0];place(sox+(t.clientX-sx),soy+(t.clientY-sy));e.preventDefault();},{passive:false});
+  cont.addEventListener('touchend',()=>{drag=false;});
+  cont.appendChild(imgEl);
+
+  const btnRow = document.createElement('div');
+  btnRow.style.cssText = `display:flex;gap:12px;width:100%;max-width:${PW}px;`;
+
+  const cancelBtn = document.createElement('button');
+  cancelBtn.textContent = 'Отмена';
+  cancelBtn.style.cssText = 'flex:1;background:transparent;border:1px solid rgba(183,209,218,0.4);color:#95A3A4;font-family:Jost,sans-serif;font-size:15px;padding:14px;border-radius:8px;cursor:pointer;min-height:48px;';
+  cancelBtn.onclick = () => document.body.removeChild(overlay);
+
+  const applyBtn = document.createElement('button');
+  applyBtn.textContent = 'Применить';
+  applyBtn.style.cssText = 'flex:1;background:#4E5340;border:none;color:#E2E8DD;font-family:Jost,sans-serif;font-size:15px;padding:14px;border-radius:8px;cursor:pointer;min-height:48px;';
+  applyBtn.onclick = async () => {
+    const r = W / PW;
+    slideData[slideIdx].imgOffsetX = ox * r;
+    slideData[slideIdx].imgOffsetY = oy * r;
+    document.body.removeChild(overlay);
+    await redrawSlide(slideIdx, canvas, text, opts, total);
+  };
+
+  btnRow.appendChild(cancelBtn);
+  btnRow.appendChild(applyBtn);
+  overlay.appendChild(lbl);
+  overlay.appendChild(cont);
+  overlay.appendChild(btnRow);
+  document.body.appendChild(overlay);
+}
+
+function downloadSlide(canvas, num) {
+  const dataUrl = canvas.toDataURL('image/png');
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+  if (isIOS) {
+    showSaveModal(dataUrl, num);
+  } else {
+    const link = document.createElement('a');
+    link.download = `slide_${String(num).padStart(2,'0')}.png`;
+    link.href = dataUrl;
+    link.click();
+  }
+}
+
+function showSaveModal(dataUrl, num) {
+  const overlay = document.createElement('div');
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:2000;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;overflow-y:auto;padding:24px 20px 40px;gap:16px;';
+  overlay.innerHTML = `
+    <p style="color:#B7D1DA;font-family:Jost,sans-serif;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;text-align:center;opacity:0.8;">Зажми на фото → «Сохранить»</p>
+    <img src="${dataUrl}" style="width:100%;max-width:480px;border-radius:8px;display:block;flex-shrink:0;">
+    <button onclick="this.closest('div').remove()" style="background:#4E5340;border:none;color:#E2E8DD;font-family:Jost,sans-serif;font-size:15px;letter-spacing:0.06em;padding:16px 40px;border-radius:10px;cursor:pointer;min-height:52px;width:100%;max-width:480px;">← Назад</button>
+  `;
+  document.body.appendChild(overlay);
+}
+</script>
+</body>
+</html>
